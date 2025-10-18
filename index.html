@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Techniques proposées — DB-like mod</title>
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --accent:#7c3aed; --muted:#9aa4b2;
+    --glass: rgba(255,255,255,0.03);
+  }
+  body{
+    background: linear-gradient(180deg,#071021 0%, #081326 100%);
+    color:#e6eef6;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    padding:28px;
+    line-height:1.45;
+  }
+  header{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+  header h1{font-size:1.6rem;margin:0;color:var(--accent)}
+  header p{margin:0;color:var(--muted);font-size:0.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .card{
+    background: linear-gradient(180deg,var(--card), rgba(11,18,32,0.9));
+    border:1px solid rgba(255,255,255,0.03);
+    padding:16px;border-radius:10px;box-shadow:0 6px 20px rgba(2,6,23,0.6);
+    backdrop-filter: blur(6px);
+  }
+  .name{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .name h2{font-size:1.05rem;margin:0;color:#fff}
+  .tag{background:var(--glass);color:var(--muted);padding:6px 8px;border-radius:8px;font-size:0.78rem}
+  .section-title{font-weight:700;color:var(--accent);font-size:0.9rem;margin:10px 0 6px}
+  p.small{margin:0;color:var(--muted);font-size:0.92rem}
+  ul{margin:6px 0 12px 18px;color:#dfe9f5}
+  li{margin:6px 0}
+  footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+  .note{font-size:0.86rem;color:#cbd6e6;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Techniques proposées (corrigées & prêtes)</h1>
+    <p>Descriptions améliorées + suggestions de mécanique / équilibrage.</p>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- 1 -->
+  <article class="card">
+    <div class="name">
+      <h2>Scellage (Attaque de scellement)</h2>
+      <span class="tag">Contrôle / Utility</span>
+    </div>
+    <div class="section-title">Description</div>
+    <p class="small">Technique de scellage pouvant enfermer n'importe quel individu, quel que soit son niveau. Pour fonctionner, la cible doit être immobilisée : si elle peut se déplacer, le scellage échoue. Inspiré d'un principe de « lisière » de type rituel.</p>
+
+    <div class="section-title">Effet en jeu</div>
+    <ul>
+      <li>Immobilise une cible valide puis lance un rituel de scellage durant 2–4 s (durée configurable).</li>
+      <li>Si le rituel complète, la cible est scellée dans un objet (urne/pot) pour une durée X (ou définitivement selon la configuration). </li>
+      <li>Si la cible n'est pas immobilisée au début du rituel, la technique échoue.</li>
+    </ul>
+
+    <div class="section-title">Visuel</div>
+    <p class="small">Sigils lumineux autour de la cible, filaments d'énergie qui lient ses membres, et une explosion de particules violettes à la fin du rituel.</p>
+
+    <div class="section-title">Déblocage / Équilibrage</div>
+    <ul>
+      <li>Coût élevé en ki et long cooldown. </li>
+      <li>Ne fonctionne pas sur certaines entités protégées (boss, entités « immunisées ») ou échec garanti contre les immortels. </li>
+      <li>Possible composant : objet spécial (borne de scellage) requis pour la version complète.</li>
+    </ul>
+  </article>
+
+  <!-- 2 -->
+  <article class="card">
+    <div class="name">
+      <h2>Attaque Père‑Fils (Technique conjointe)</h2>
+      <span class="tag">Coop / Combo</span>
+    </div>
+    <div class="section-title">Description</div>
+    <p class="small">Technique conjointe où deux alliés (idéalement « parent » et « fils » ou deux joueurs liés) synchronisent leurs énergies pour porter une attaque unique infligeant des dégâts accrus.</p>
+
+    <div class="section-title">Effet en jeu</div>
+    <ul>
+      <li>Les deux joueurs doivent s'activer en même temps (fenêtre de synchronisation de ~2 s).</li>
+      <li>L'attaque combinée inflige un multiplicateur de dégâts (ex. ×1,5–2,5) et peut appliquer un court étourdissement.</li>
+      <li>Option : si l'un des deux consacre une portion de sa vie/ki, le multiplicateur augmente mais à un coût (trade‑off).</li>
+    </ul>
+
+    <div class="section-title">Visuel</div>
+    <p class="small">Fusion de deux auras (couleurs distinctes), puis un faisceau / lame énergétique conjointe lancée vers la cible.</p>
+
+    <div class="section-title">Déblocage / Équilibrage</div>
+    <ul>
+      <li>Doit être équilibrée pour éviter le grief en PvP (fenêtre courte, cooldown long, coût en ressources).</li>
+      <li>Peut exiger un lien spécial (item ou token) entre les deux joueurs pour être utilisée.</li>
+    </ul>
+  </article>
+
+  <!-- 3 -->
+  <article class="card">
+    <div class="name">
+      <h2>Time Skip (Saut temporel)</h2>
+      <span class="tag">Contrôle du temps</span>
+    </div>
+    <div class="section-title">Description</div>
+    <p class="small">Technique inspirée du Time Skip : stop court du temps relatif durant lequel l'utilisateur peut se déplacer et attaquer des cibles « figées ». À apprendre en battant l'utilisateur d'origine (entité NPC « Hit ») à plusieurs reprises.</p>
+
+    <div class="section-title">Effet en jeu</div>
+    <ul>
+      <li>Permet de « sauter » ~0,4–1,0 seconde de temps — en pratique, l'utilisateur gagne une petite fenêtre d'actions pendant que les autres sont ralentis/figés.</li>
+      <li>Coût en ki très élevé, cooldown long et durée d'apprentissage : ex. battre Hit 3–5 fois pour débloquer.</li>
+      <li>Limitation : n'affecte pas certaines attaques/effets de zone ou entités boss invulnérables.</li>
+    </ul>
+
+    <div class="section-title">Visuel</div>
+    <p class="small">Bruit sourd, distorsion temporelle autour du joueur, traînées d'afterimage lorsque l'utilisateur bouge.</p>
+
+    <div class="section-title">Déblocage / Équilibrage</div>
+    <ul>
+      <li>Mode d'apprentissage : victoire répétée contre un NPC Hit ou quête dédiée.</li>
+      <li>Interdit en zones compétitives sans accord serveur (pour éviter l'abus en PvP).</li>
+    </ul>
+  </article>
+
+  <!-- 4 -->
+  <article class="card">
+    <div class="name">
+      <h2>Crachat pétrifiant</h2>
+      <span class="tag">Altération d'état</span>
+    </div>
+    <div class="section-title">Description</div>
+    <p class="small">Projectile de salive magique qui transforme temporairement la cible en pierre (pétrification) à l'impact.</p>
+
+    <div class="section-title">Effet en jeu</div>
+    <ul>
+      <li>Tir distant. Si le projectile touche, la cible est pétrifiée (immobilisée) pendant une durée fixe ou jusqu'à recevoir dégâts spécifiques.</li>
+      <li>Certains ennemis/players peuvent résister selon leur niveau ou équipement (immunité partielle).</li>
+    </ul>
+
+    <div class="section-title">Visuel</div>
+    <p class="small">Projectile vert sombre / marbré ; la cible prend une texture pierreuse et émet des particules minérales.</p>
+
+    <div class="section-title">Déblocage / Équilibrage</div>
+    <ul>
+      <li>Coût modéré, cooldown moyen. Ne doit pas être abusable en PvP (durée courte ou consommable par dégâts).</li>
+      <li>Possible counter : potion ou item pour retirer la pétrification.</li>
+    </ul>
+  </article>
+
+  <!-- 5 -->
+  <article class="card">
+    <div class="name">
+      <h2>Pile ou Face (Gamble énergétique)</h2>
+      <span class="tag">Hasard / Risque</span>
+    </div>
+    <div class="section-title">Description</div>
+    <p class="small">Mécanique de pile ou face où le joueur risque gros : côté gagnant = gros gain (ex. +100k TP), côté perdant = malus sévère (ex. -100k TP ou autre pénalité).</p>
+
+    <div class="section-title">Effet en jeu</div>
+    <ul>
+      <li>Lancer déclenche un tirage 50/50. Gains et pertes configurables par le serveur.</li>
+      <li>Alternatives moins extrêmes recommandées : récompense importante / malus moyen (perte de ressources, cooldown prolongé, perte temporaire de stats) plutôt que la mort ou perte totale.</li>
+    </ul>
+
+    <div class="section-title">Visuel</div>
+    <p class="small">Pièce en l'air, éclats lumineux pour le bon côté, nuage sombre et fumée pour le malus.</p>
+
+    <div class="section-title">Déblocage / Équilibrage</div>
+    <ul>
+      <li>Configurer limites (ex : ne pas pouvoir perdre plus que X par jour), journalisation des lancers pour prévenir les abus.</li>
+      <li>Recommandation forte : éviter la mécanique « mort possible » sur serveurs publics — utiliser des malus réversibles.</li>
+    </ul>
+  </article>
+
+  <!-- 6 -->
+  <article class="card">
+    <div class="name">
+      <h2>Fruit de Thales</h2>
+      <span class="tag">Consommable / Buff</span>
+    </div>
+    <div class="section-title">Description</div>
+    <p class="small">Consommable rare qui renforce temporairement (ou de façon permanente selon conception) le personnage en augmentant diverses stats.</p>
+
+    <div class="section-title">Effet en jeu</div>
+    <ul>
+      <li>Version temporaire : boost de force/ki/vitesse pendant N heures (ou minutes en combat), avec cooldown long entre consommations.</li>
+      <li>Version permanente (optionnelle) : augmente une stat définitivement mais impose un coût (malus sur autre stat ou paquet de ressources pour obtenir).</li>
+    </ul>
+
+    <div class="section-title">Visuel</div>
+    <p class="small">Fruit luminescent, aura dorée lors de la consommation, petites runes qui flottent autour du joueur.</p>
+
+    <div class="section-title">Déblocage / Équilibrage</div>
+    <ul>
+      <li>Rareté élevée ; peut être loot de boss/événement. Pour l'équilibre, privilégier buffs temporaires et cooldown long.</li>
+    </ul>
+  </article>
+
+  <!-- 7 -->
+  <article class="card">
+    <div class="name">
+      <h2>Cyborgisation & Absorption de ki</h2>
+      <span class="tag">Transformation / Vol</span>
+    </div>
+    <div class="section-title">Description</div>
+    <p class="small">Système pour devenir cyborg : fabrication/implantation de pièces cybernétiques qui accordent la capacité d'absorber le ki (énergie) des autres joueurs ou entités.</p>
+
+    <div class="section-title">Effet en jeu</div>
+    <ul>
+      <li>Crafting d'implants (pièces cyborg). Après implantation, nouvelles aptitudes : siphon passif (petit pourcentage de régénération de ki lors de coups portés) et / ou active "Drain" qui vole une portion de ki ciblée.</li>
+      <li>Limitation : vol de ki plafonné, cooldown strict, et risque (ex : implants nécessitent entretien ou causent faiblesse temporaires).</li>
+    </ul>
+
+    <div class="section-title">Visuel</div>
+    <p class="small">Implants métalliques visibles, yeux/bras avec LED, faisceaux d'énergie entre l'attaquant et la cible lors du siphon.</p>
+
+    <div class="section-title">Déblocage / Équilibrage</div>
+    <ul>
+      <li>Coût élevé en matériaux, objets rares. Désactivation possible (système de contre) et protections (items anti‑siphon).</li>
+      <li>Important : prévoir règles serveur PvP pour éviter grief (consentement, limites, zones interdites).</li>
+    </ul>
+  </article>
+
+</div>
+
+<footer>
+  <div class="note">
+    Remarques : j'ai corrigé l'orthographe et clarifié chaque idée. Si tu veux, je peux :
+    <ul>
+      <li>transformer ces techniques en fichiers JSON/CSV pour modding,</li>
+      <li>préparer des scripts d'équilibrage (valeurs de ki, cooldown, durées),</li>
+      <li>ou décliner chaque technique en animations / particules (liste d'effets Minecraft).</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
